@@ -38,19 +38,19 @@ issued for another host.
 
 ### Devsy secrets
 
-| Secret                       | Content                                                                         | Mounted as (`/run/secrets/…`) |
-| ---------------------------- | ------------------------------------------------------------------------------- | ----------------------------- |
-| `SH_PROXY_CA`                | JSON: root, intermediate, its key, hosts                                        | –                             |
-| `SH_PROXY_HOST`              | JSON: host certificate chain and key                                            | –                             |
-| `SH_CA`                      | the root                                                                        | `EXTRA_CA_CERTS`              |
-| `SH_PROXY_WS_<ID>`           | the environment's sidecar configuration (Devsy's format, includes the host key) | –                             |
-| `SH_GITHUB_AUTH`             | `Basic base64(<login>:<gh token>)`, or `Bearer <placeholder>` when signed out   | –                             |
-| `SH_ARTIFACTORY_WS_<ID>`     | `Bearer <environment's token>`, or `Bearer <placeholder>` when not set up       | –                             |
-| `SH_ARTIFACTORY_PARENT`      | the parent token                                                                | –                             |
-| `SH_PLACEHOLDER_GITHUB`      | the github.ibm.com placeholder (while signed in)                                | `GITHUB_IBM_COM_TOKEN`        |
-| `SH_PLACEHOLDER_ARTIFACTORY` | the Artifactory placeholder (while set up)                                      | `ARTIFACTORY_TOKEN`           |
-| `SH_IBM_USER`                | the w3id                                                                        | `IBM_USER`                    |
-| `SH_MANAGED`                 | `yes`; always mounted, last                                                     | `CREDENTIALS_MANAGED`         |
+| Secret                       | Content                                                                         | Mounted as (`/run/secrets/…`)                 |
+| ---------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------- |
+| `SH_PROXY_CA`                | JSON: root, intermediate, its key, hosts                                        | –                                             |
+| `SH_PROXY_HOST`              | JSON: host certificate chain and key                                            | –                                             |
+| `SH_CA`                      | the root                                                                        | `EXTRA_CA_CERTS`                              |
+| `SH_PROXY_WS_<ID>`           | the environment's sidecar configuration (Devsy's format, includes the host key) | –                                             |
+| `SH_GITHUB_AUTH`             | `Basic base64(<login>:<gh token>)`, or `Bearer <placeholder>` when signed out   | –                                             |
+| `SH_ARTIFACTORY_WS_<ID>`     | `Bearer <environment's token>`, or `Bearer <placeholder>` when not set up       | –                                             |
+| `SH_ARTIFACTORY_PARENT`      | the parent token                                                                | –                                             |
+| `SH_PLACEHOLDER_GITHUB`      | the github.ibm.com placeholder (while signed in)                                | `GITHUB_IBM_COM_TOKEN`, `GH_ENTERPRISE_TOKEN` |
+| `SH_PLACEHOLDER_ARTIFACTORY` | the Artifactory placeholder (while set up)                                      | `ARTIFACTORY_TOKEN`                           |
+| `SH_IBM_USER`                | the w3id                                                                        | `IBM_USER`                                    |
+| `SH_MANAGED`                 | `yes`; always mounted, last                                                     | `CREDENTIALS_MANAGED`                         |
 
 `<ID>` is the workspace id in upper case with `_` for `-` (ids are `[0-9a-z-]`, so this is unambiguous).
 

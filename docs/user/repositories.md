@@ -55,6 +55,7 @@ Before any lifecycle command runs, Devsy writes these files, owned by the contai
 | ----------------------------------- | ------------------------------------------------------------------ |
 | `/run/secrets/EXTRA_CA_CERTS`       | Certificate authorities to trust, PEM (today Silicon Harbor's CA)  |
 | `/run/secrets/GITHUB_IBM_COM_TOKEN` | The github.ibm.com placeholder, while the user is signed in        |
+| `/run/secrets/GH_ENTERPRISE_TOKEN`  | The same placeholder, under the name electric-vapor's scripts read |
 | `/run/secrets/ARTIFACTORY_TOKEN`    | The Artifactory placeholder, while the user has set Artifactory up |
 | `/run/secrets/IBM_USER`             | The user's w3id                                                    |
 | `/run/secrets/CREDENTIALS_MANAGED`  | `yes`: credentials are provided and renewed from outside           |

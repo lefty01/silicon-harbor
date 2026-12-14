@@ -149,6 +149,8 @@ differs from the plan below:
   - `ARTIFACTORY_TOKEN` and `GITHUB_IBM_COM_TOKEN`: the placeholders, under today's names. The current base
     images build netrc, the JFrog CLI configuration and the rest from these files; they keep doing so and now
     write placeholders. Kept for the transition, until the base images bake the placeholders in.
+    electric-vapor's developer-general feature reads the GitHub file as `GH_ENTERPRISE_TOKEN`
+    (`electric-vapor-secrets-to-config`), so the GitHub placeholder is mounted under that name too.
   - `SILICON_HARBOR_CA`: the root certificate (new);
   - `IBM_USER`: the w3id;
   - `SILICON_HARBOR`: the marker.

@@ -387,6 +387,9 @@ describe.skipIf(!enabled)(
       expect(inEnv("cat /run/secrets/GITHUB_IBM_COM_TOKEN")).toBe(
         GITHUB_PLACEHOLDER,
       )
+      expect(inEnv("cat /run/secrets/GH_ENTERPRISE_TOKEN")).toBe(
+        GITHUB_PLACEHOLDER,
+      )
       expect(inEnv("cat /run/secrets/ARTIFACTORY_TOKEN")).toBe(
         ARTIFACTORY_PLACEHOLDER,
       )

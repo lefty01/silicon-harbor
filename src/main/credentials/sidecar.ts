@@ -52,6 +52,15 @@ export const HOST_SECRET = "SH_PROXY_HOST"
 export const MOUNTS = {
   root: { name: "SH_CA", target: "EXTRA_CA_CERTS" },
   github: { name: "SH_PLACEHOLDER_GITHUB", target: "GITHUB_IBM_COM_TOKEN" },
+  /**
+   * The same placeholder under the name electric-vapor's developer-general
+   * feature reads (electric-vapor-secrets-to-config logs gh in and writes
+   * netrc from it); without it, its postStartCommand finds gh logged out.
+   */
+  githubEnterprise: {
+    name: "SH_PLACEHOLDER_GITHUB",
+    target: "GH_ENTERPRISE_TOKEN",
+  },
   artifactory: {
     name: "SH_PLACEHOLDER_ARTIFACTORY",
     target: "ARTIFACTORY_TOKEN",
@@ -342,6 +351,11 @@ export class Sidecars {
     const placeholders = [
       {
         mount: MOUNTS.github,
+        value: GITHUB_PLACEHOLDER,
+        on: this.deps.github.signedIn,
+      },
+      {
+        mount: MOUNTS.githubEnterprise,
         value: GITHUB_PLACEHOLDER,
         on: this.deps.github.signedIn,
       },
